@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
-import { FolderDockIcon } from "../../assets/svgs";
+import { FolderDockIcon, VelogIcon } from "../../assets/svgs";
 import Dock from "./Dock";
 
 const DESKTOP_ICONS = [
@@ -35,6 +35,17 @@ const DESKTOP_ICONS = [
     ),
     position: "top-20 left-80",
   },
+  {
+    title: "Velog",
+    icon: (
+      <div
+        className={`size-10 flex justify-center items-center pointer-events-none`}
+      >
+        <VelogIcon className={`size-10`} />
+      </div>
+    ),
+    position: "top-20 left-110",
+  },
 ];
 
 export default function Content({
@@ -51,9 +62,13 @@ export default function Content({
   };
 
   const handleDoubleClick = (title: string) => {
-    setSelectedIcon(null);
-    setTitle(title);
-    setIsOpen(true);
+    if (title === "Velog") {
+      window.open("https://velog.io/@jjjjuni", "_blank");
+    } else {
+      setSelectedIcon(null);
+      setTitle(title);
+      setIsOpen(true);
+    }
   };
 
   return (

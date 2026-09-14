@@ -49,3 +49,4 @@ export { default as TravloomIcon } from "./travloom_icon.svg?react";
 
 export { default as EmailDockIcon } from "./email_dock_icon.svg?react";
 export { default as FolderDockIcon } from "./folder_dock_icon.svg?react";
+export { default as VelogIcon } from "./velog_icon.svg?react";
