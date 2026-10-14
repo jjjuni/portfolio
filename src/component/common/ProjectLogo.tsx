@@ -4,7 +4,7 @@ const ProjectLogo = ({
 }: {title: string, className?: string}) => {
 
   return (
-    <p className={`max-md:text-[40px] text-[60px] leading-none ${className}`}>{title}</p>
+    <p className={`min-w-0 text-[60px] @max-window-md:text-[40px] @max-window-sm:text-[32px] @max-window-sm:bg-none! @max-window-sm:text-text-primary! leading-none ${className}`}>{title}</p>
   )
 }
 

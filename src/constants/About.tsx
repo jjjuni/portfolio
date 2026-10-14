@@ -1,32 +1,16 @@
-import { DayIcon, EmailIcon, PhoneIcon, PinIcon } from "../assets/svgs";
+import { EmailIcon, PinIcon } from "../assets/svgs";
 
 export const PROFILE = {
   name: "이준희",
   overview: "보이는 화면 이전에, 보이지 않는 경험을 설계합니다.",
-  description: (
-    <p>
-      저에게 프론트엔드는 화면을 그리는 일이 아니라,
-      <br />
-      사용자의 경험과 맥락을 설계하는 일입니다.
-      <br />
-      보이지 않는 경험을 얼마나 정교하게 만들 수 있는지가
-      <br />
-      결과의 차이를 만든다고 생각합니다.
-    </p>
-  ),
+  role: "프론트엔드 개발자",
+  description: [
+    "저에게 프론트엔드는 화면을 그리는 일이 아니라, 사용자의 경험과 맥락을 설계하는 일입니다. 보이지 않는 경험을 얼마나 정교하게 만들 수 있는지가 결과의 차이를 만든다고 생각합니다.",
+    "색각이상자를 위한 Colbrush, 시각장애인을 위한 ONIER처럼 화면 너머의 사용자를 먼저 생각하는 프로젝트를 만들어 왔습니다.",
+  ],
 };
 
 export const PROFILE_DETAIL = [
-  {
-    icon: DayIcon,
-    title: "Date of Birth",
-    content: "10 Feb, 2001",
-  },
-  {
-    icon: PhoneIcon,
-    title: "Phone Number",
-    content: "010-9278-3714",
-  },
   {
     icon: EmailIcon,
     title: "Email",
@@ -54,7 +38,7 @@ export const EXPERIENCES = [
   },
 ];
 
-export const ACHIVEMENTS = [
+export const ACHIEVEMENTS = [
   {
     section: "자격증",
     contents: [

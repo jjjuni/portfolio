@@ -1,115 +1,137 @@
 import { motion } from "framer-motion";
-import type { Dispatch, SetStateAction } from "react";
-import { useState } from "react";
-import { FolderDockIcon, VelogIcon } from "../../assets/svgs";
-import Dock from "./Dock";
+import { useRef } from "react";
+import { FolderDockIcon, SkillsIcon, VelogIcon } from "../../assets/svgs";
+import { PROFILE } from "../../constants/About";
+import { PROJECTS } from "../../constants/Projects";
+import useWindowStore from "../../stores/useWindowStore";
 
 const DESKTOP_ICONS = [
   {
     title: "About",
-    icon: (
-      <img
-        src={"/mimo.png"}
-        width={40}
-        height={40}
-        className={`pointer-events-none`}
-      />
-    ),
-    position: "top-20 left-20",
+    icon: <img src={"/mimo.png"} alt="" width={40} height={40} />,
   },
   {
     title: "Skills",
-    icon: (
-      <div className={`size-10 pointer-events-none`}>
-        <div className={`text-[28px]`}>🛠️</div>
-      </div>
-    ),
-    position: "top-20 left-50",
+    icon: <SkillsIcon className={`size-10`} />,
   },
   {
     title: "Projects",
-    icon: (
-      <div className={`size-10 pointer-events-none`}>
-        <FolderDockIcon className={`size-10`} />
-      </div>
-    ),
-    position: "top-20 left-80",
+    icon: <FolderDockIcon className={`size-10`} />,
   },
   {
     title: "Velog",
-    icon: (
-      <div
-        className={`size-10 flex justify-center items-center pointer-events-none`}
-      >
-        <VelogIcon className={`size-10`} />
-      </div>
-    ),
-    position: "top-20 left-110",
+    icon: <VelogIcon className={`size-10`} />,
   },
 ];
 
-export default function Content({
-  setTitle,
-  setIsOpen,
-}: {
-  setTitle: Dispatch<SetStateAction<string | null>>;
-  setIsOpen: Dispatch<SetStateAction<boolean>>;
-}) {
-  const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
+const FEATURED = [
+  { title: "소도시로", note: "강원도 소도시 기반 AI 일정 추천 서비스" },
+  { title: "Colbrush", note: "오픈소스 개발자 대회 기업 대표상" },
+];
 
-  const handleClick = (title: string) => {
-    setSelectedIcon(title);
-  };
+export default function Content() {
+  const { openProject, openWindow } = useWindowStore();
+  // set when a drag starts so the release that ends the drag is not treated as a click
+  const dragged = useRef(false);
+  const desktopRef = useRef<HTMLDivElement>(null);
 
-  const handleDoubleClick = (title: string) => {
+  const open = (title: string) => {
     if (title === "Velog") {
       window.open("https://velog.io/@jjjjuni", "_blank");
     } else {
-      setSelectedIcon(null);
-      setTitle(title);
-      setIsOpen(true);
+      openWindow(title as "About" | "Skills" | "Projects");
     }
   };
 
   return (
     <div
-      className="relative z-100 h-screen w-screen overflow-hidden"
-      onClick={() => setSelectedIcon(null)}
+      ref={desktopRef}
+      className="
+        relative z-100 h-dvh w-screen overflow-hidden
+        flex flex-col gap-8 p-6
+        md:p-12 lg:flex-row lg:items-start lg:justify-between
+      "
     >
-      {DESKTOP_ICONS.map((item) => (
-        <motion.div
-          key={item.title}
-          drag
-          dragMomentum={false}
-          onPointerDown={(e) => {
-            e.stopPropagation();
-            handleClick(item.title);
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-            handleClick(item.title);
-          }}
-          onDoubleClick={() => handleDoubleClick(item.title)}
-          className={`
-            ${item.position}
-          absolute 
-          flex cursor-pointer flex-col items-center gap-1 px-2 pb-1.5
-            ${selectedIcon === item.title ? "bg-black/5" : ""}
-            hover:bg-black/5
-            rounded-md transition-colors duration-100
-        `}
-        >
-          <div className={`p-1.5 cursor-pointer`}>{item.icon}</div>
-          <div
+      <div className={`flex flex-wrap gap-2 md:gap-6`}>
+        {DESKTOP_ICONS.map((item) => (
+          <motion.button
+            key={item.title}
+            type="button"
+            drag
+            dragMomentum={false}
+            dragConstraints={desktopRef}
+            dragElastic={0}
+            onPointerDown={() => (dragged.current = false)}
+            onDragStart={() => (dragged.current = true)}
+            onTap={() => !dragged.current && open(item.title)}
             className={`
-            rounded-sm px-0.5 text-white leading-[1.2] text-[14px] pointer-events-none
-          `}
+              flex w-18 md:w-20 cursor-pointer flex-col items-center gap-1 px-2 pb-1.5
+              rounded-md transition-colors duration-100
+              hover:bg-black/5 focus-visible:bg-black/10 focus-visible:outline-2 focus-visible:outline-white
+            `}
           >
-            {item.title}
+            <div className={`p-1.5 pointer-events-none`}>{item.icon}</div>
+            <div className={`text-white leading-[1.2] text-[14px] drop-shadow`}>
+              {item.title}
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
+      <aside
+        className="
+          w-full md:w-80 flex flex-col gap-5 p-5
+          rounded-2xl border border-white/30 bg-white/60 backdrop-blur-xl
+          shadow-[0_8px_32px_rgba(0,0,0,0.15)]
+        "
+      >
+        <div className={`flex flex-row items-center gap-4`}>
+          <img
+            src={"/profile.webp"}
+            alt={`${PROFILE.name} 프로필 사진`}
+            className={`size-14 rounded-full object-cover object-top`}
+          />
+          <div className={`flex flex-col`}>
+            <h1 className={`text-[20px] font-bold text-text-primary`}>
+              {PROFILE.name}
+            </h1>
+            <p className={`text-[14px] text-text-secondary`}>{PROFILE.role}</p>
           </div>
-        </motion.div>
-      ))}
-      <Dock setTitle={setTitle} setIsOpen={setIsOpen} />
+        </div>
+        <p className={`text-[14px] leading-relaxed text-text-secondary`}>
+          {PROFILE.overview}
+        </p>
+        <div className={`flex flex-col gap-1`}>
+          <p className={`px-2 text-[12px] font-semibold text-text-muted`}>
+            대표 프로젝트
+          </p>
+          {FEATURED.map(({ title, note }) => {
+            const Icon = PROJECTS.find((p) => p.title === title)!.icon;
+            return (
+              <button
+                key={title}
+                type="button"
+                onClick={() => openProject(title)}
+                className={`
+                  flex flex-row items-center gap-3 rounded-lg px-2 py-2 text-left cursor-pointer
+                  hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-text-primary
+                `}
+              >
+                <Icon className={`size-8 shrink-0`} />
+                <span className={`flex flex-col`}>
+                  <span
+                    className={`text-[14px] font-semibold text-text-primary`}
+                  >
+                    {title}
+                  </span>
+                  <span className={`text-[12px] text-text-muted`}>{note}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </aside>
+
     </div>
   );
 }

@@ -1,19 +1,29 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Noto Variable";
-  font-weight: 45 920;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/NotoSansKR-variable.ttf") format("ttf-variations");
-}
-
-@font-face {
   font-family: "Pretendard Variable";
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;
   src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Abel";
+  font-weight: 45 920;
+  line-height: 100%;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Abel-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Space mono";
+  font-weight: 45 920;
+  line-height: 100%;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/SpaceMono-Bold.ttf") format("truetype");
 }
 
 @font-face {
@@ -44,24 +54,6 @@
 }
 
 @font-face {
-  font-family: "Abel";
-  font-weight: 45 920;
-  line-height: 100%;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/Abel-Regular.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Space mono";
-  font-weight: 45 920;
-  line-height: 100%;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/SpaceMono-Bold.ttf") format("truetype");
-}
-
-@font-face {
   font-family: "Krona one";
   font-weight: 45 920;
   line-height: 100%;
@@ -87,17 +79,23 @@
   }
 
   .text-12-14-16 {
-    @apply text-[16px] max-md:text-[14px] max-sm:text-[12px];
+    @apply text-[16px] @max-window-md:text-[14px] @max-window-sm:text-[12px];
   }
   .text-14-16-18 {
-    @apply text-[18px] max-md:text-[16px] max-sm:text-[14px];
+    @apply text-[18px] @max-window-md:text-[16px] @max-window-sm:text-[14px];
   }
   .text-16-18-20 {
-    @apply text-[20px] max-md:text-[18px] max-sm:text-[16px];
+    @apply text-[20px] @max-window-md:text-[18px] @max-window-sm:text-[16px];
   }
 }
 
 @theme {
+  /* content inside a resizable window responds to the window width */
+  --container-window-sm: 40rem;
+  --container-window-md: 48rem;
+  --container-window-lg: 64rem;
+  --container-window-xl: 80rem;
+
   --color-sidebar-bg: #232323;
   --color-bg: white;
 
@@ -110,20 +108,19 @@
 
   --color-border: #d5d5d5;
 
-  --font-noto: "Noto Variable";
   --font-pretendard: "Pretendard Variable", sans-serif;
   --font-racing: "Racing sans";
   --font-paperlogy: "Paperlogy";
   --font-gmarket: "Gmarket sans";
   --font-abel: "Abel";
-  --font-space-mono: "Space mono";
   --font-krona: "Krona one";
+  --font-space-mono: "Space mono";
 }
 
 @utility text-12-14 {
   font-size: 12px;
 
-  @media (min-width: 1024px) {
+  @container (min-width: 64rem) {
     font-size: 14px;
   }
 }
@@ -131,7 +128,7 @@
 @utility text-14-16 {
   font-size: 14px;
 
-  @media (min-width: 1024px) {
+  @container (min-width: 64rem) {
     font-size: 16px;
   }
 }
@@ -139,7 +136,7 @@
 @utility text-16-18 {
   font-size: 16px;
 
-  @media (min-width: 1024px) {
+  @container (min-width: 64rem) {
     font-size: 18px;
   }
 }
@@ -147,7 +144,7 @@
 @utility text-18-20 {
   font-size: 18px;
 
-  @media (min-width: 1024px) {
+  @container (min-width: 64rem) {
     font-size: 20px;
   }
 }
@@ -155,7 +152,7 @@
 @utility text-32-40 {
   font-size: 32px;
 
-  @media (min-width: 1024px) {
+  @container (min-width: 64rem) {
     font-size: 40px;
   }
 }
@@ -164,6 +161,7 @@ html,
 body {
   margin: 0;
   font-family: Pretendard Variable;
+  word-break: keep-all;
   color: #2d2d2d;
   background-color: white;
   overflow: hidden;
@@ -227,5 +225,17 @@ button {
 
   @media (min-width: 1024px) {
     border: 3px solid transparent;
+  }
+}
+
+/* dark logo fills turn white only while the info sits on the dark image (window ≥ 40rem) */
+@container (min-width: 40rem) {
+  .logo-on-dark [fill="black"],
+  .logo-on-dark [fill="#252F3E"],
+  .logo-on-dark [fill="#757575"] {
+    fill: white;
+  }
+  .logo-on-dark [stroke="black"] {
+    stroke: white;
   }
 }

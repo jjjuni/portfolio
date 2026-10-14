@@ -10,9 +10,11 @@ const ProjectSection = ({
   children: ReactNode;
 }) => {
   return (
-    <div className={`${className} flex flex-col gap-2 max-sm:px-3 px-5`}>
+    <div
+      className={`${className} flex flex-col gap-2 @max-window-sm:px-3 px-5`}
+    >
       <p
-        className={`max-sm:text-[18px] max-md:text-[20px] text-[24px] font-bold text-text-primary`}
+        className={`@max-window-sm:text-[18px] @max-window-md:text-[20px] text-[24px] font-bold text-text-primary`}
       >
         {label}
       </p>

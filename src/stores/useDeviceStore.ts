@@ -13,9 +13,9 @@ export const useDeviceStore = create<DeviceState>((set) => ({
   width: 0,
   height: 0,
   isMobile: window.innerWidth < 768,
-  isTouchDevice: false,
+  isTouchDevice: window.matchMedia("(pointer: coarse)").matches,
   setSize: (width, height) => set({ width, height, isMobile: width < 768 }),
   setIsTouchDevice(value) {
-    set({isTouchDevice: value})
+    set({ isTouchDevice: value });
   },
 }));

@@ -1,14 +1,11 @@
-import { useState } from "react";
 import BootScreen from "./component/bootScreen/BootScreen";
 import Background from "./component/mac/Background";
 import Content from "./component/mac/Content";
+import Dock from "./component/mac/Dock";
 import ProjectWindow from "./component/projects/window/ProjectWindow";
 import Window from "./component/window/Window";
 
 function App() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [title, setTitle] = useState<string | null>(null);
-
   return (
     <>
       <div id="page" className="w-screen h-[100dvh] select-none">
@@ -16,9 +13,13 @@ function App() {
           <div className={`absolute`}>
             <Background />
           </div>
-          <Content setTitle={setTitle} setIsOpen={setIsOpen} />
-          <Window title={title} isOpen={isOpen} setIsOpen={setIsOpen} />
+          <Content />
+          <Window name="About" />
+          <Window name="Skills" />
+          <Window name="Projects" />
           <ProjectWindow />
+          {/* outside the desktop layer so it (and its reveal strip) can sit above full screen windows */}
+          <Dock />
         </BootScreen>
       </div>
     </>

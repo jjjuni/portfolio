@@ -1,48 +1,60 @@
 import { motion } from "framer-motion";
-import type { Dispatch, SetStateAction } from "react";
-import { EmailDockIcon, FolderDockIcon, GithubIcon } from "../../assets/svgs";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import {
+  EmailDockIcon,
+  FolderDockIcon,
+  GithubIcon,
+  SkillsIcon,
+} from "../../assets/svgs";
+import { PROJECTS } from "../../constants/Projects";
+import useWindowStore, { type WindowKey } from "../../stores/useWindowStore";
 
-export default function Dock({
-  setTitle,
-  setIsOpen,
-}: {
-  setTitle: Dispatch<SetStateAction<string | null>>;
-  setIsOpen: Dispatch<SetStateAction<boolean>>;
-}) {
+export default function Dock() {
+  const {
+    open,
+    minimized,
+    fullscreen,
+    order,
+    currentProject,
+    openWindow,
+    setMinimized,
+  } = useWindowStore();
+
+  // like macOS full screen: while a visible window fills the screen the Dock tucks away,
+  // and slides back up when the pointer reaches the bottom edge (or focus moves into it)
+  const [peek, setPeek] = useState(false);
+  const autoHide = order.some((k) => open[k] && !minimized[k] && fullscreen[k]);
+  const hidden = autoHide && !peek;
+  const stripRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  // hide only once the pointer has left both the Dock and the strip around it
+  const hideUnlessMovingWithin = (e: PointerEvent) => {
+    const to = e.relatedTarget as Node | null;
+    if (stripRef.current?.contains(to) || dockRef.current?.contains(to)) return;
+    setPeek(false);
+  };
+
+  const APP_ICONS = {
+    About: <img src={"/mimo.png"} alt="" width={40} height={40} />,
+    Skills: <SkillsIcon width={40} height={40} />,
+    Projects: <FolderDockIcon width={40} height={40} />,
+  };
+
   const DOCK_ITEMS = [
+    ...(["About", "Skills", "Projects"] as const).map((name) => ({
+      title: name,
+      icon: APP_ICONS[name],
+      onClick: () => openWindow(name),
+    })),
     {
-      title: "About",
-      icon: <img src={"/mimo.png"} width={40} height={40} />,
-      onClick: () => {
-        setTitle("About");
-        setIsOpen(true);
-      },
-    },
-    {
-      title: "Skills",
-      icon: <div className={`text-[28px]`}>🛠️</div>,
-      onClick: () => {
-        setTitle("Skills");
-        setIsOpen(true);
-      },
-    },
-    {
-      title: "Projects",
-      icon: <FolderDockIcon width={40} height={40} />,
-      onClick: () => {
-        setTitle("Projects");
-        setIsOpen(true);
-      },
-    },
-    {
-      title: "email",
+      title: "Email",
       icon: <EmailDockIcon width={40} height={40} />,
       onClick: () => {
         window.location.assign("mailto:0210leejun@gmail.com");
       },
     },
     {
-      title: "github",
+      title: "GitHub",
       icon: <GithubIcon color={"#2d2d2d"} width={40} height={40} />,
       onClick: () => {
         window.open("https://github.com/jjjuni");
@@ -50,11 +62,38 @@ export default function Dock({
     },
   ];
 
+  // minimized windows wait to the right of a divider, like macOS, in the order they were stacked
+  const ProjectIcon = PROJECTS.find((p) => p.title === currentProject)?.icon;
+  const iconFor = (key: WindowKey) =>
+    key === "project"
+      ? ProjectIcon && <ProjectIcon width={40} height={40} />
+      : APP_ICONS[key];
+  const MINIMIZED_ITEMS = order
+    .filter((key) => open[key] && minimized[key])
+    .map((key) => ({
+      key,
+      title: key === "project" ? (currentProject ?? "") : key,
+      icon: iconFor(key),
+    }));
+
   return (
-    <div
-      className="
+    <>
+      {autoHide && (
+        <div
+          ref={stripRef}
+          aria-hidden
+          // thin edge to reveal; while revealed it grows behind the Dock so moving up to it keeps it open
+          className={`fixed inset-x-0 bottom-0 z-998 ${peek ? "h-28" : "h-2"}`}
+          onPointerEnter={() => setPeek(true)}
+          onPointerLeave={hideUnlessMovingWithin}
+        />
+      )}
+      <div
+        className={`
         fixed bottom-5 left-1/2 z-999
         -translate-x-1/2
+        transition-transform duration-300 ease-out
+        ${hidden ? "translate-y-[calc(100%+1.5rem)]" : ""}
 
         flex items-center
 
@@ -85,49 +124,86 @@ export default function Dock({
         after:bg-white/40
         after:blur-[1px]
         after:content-['']
-      "
-      onClick={(e) => e.stopPropagation()}
-    >
-      <div className="relative flex items-end gap-2">
-        {DOCK_ITEMS.map((item) => {
-          return (
-            <motion.button
+      `}
+        onClick={(e) => e.stopPropagation()}
+        ref={dockRef}
+        onPointerLeave={hideUnlessMovingWithin}
+        onFocus={() => setPeek(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setPeek(false);
+        }}
+      >
+        <div className="relative flex items-end gap-2">
+          {DOCK_ITEMS.map((item) => (
+            <DockButton
               key={item.title}
-              type="button"
-              whileHover={{
-                scale: 1.2,
-                y: -8,
-              }}
-              whileTap={{ scale: 0.95 }}
+              label={item.title}
+              icon={item.icon}
               onClick={item.onClick}
-              transition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 20,
-              }}
-              className="
-                relative
-                flex h-14 w-14
-                items-center justify-center
-
-                rounded-2xl
-
-                border border-white/20
-
-                bg-white/[0.15]
-
-                shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]
-                backdrop-blur-xl
-
-                transition-colors
-                hover:bg-white/[0.28]
-              "
-            >
-              <span className="drop-shadow-sm">{item.icon}</span>
-            </motion.button>
-          );
-        })}
+            />
+          ))}
+          {MINIMIZED_ITEMS.length > 0 && (
+            <span
+              aria-hidden
+              className="mx-1 h-10 w-px self-center bg-white/40"
+            />
+          )}
+          {MINIMIZED_ITEMS.map((item) => (
+            <DockButton
+              key={item.key}
+              label={`${item.title} 창 다시 열기`}
+              icon={item.icon}
+              onClick={() => setMinimized(item.key, false)}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
+
+const DockButton = ({
+  label,
+  icon,
+  onClick,
+}: {
+  label: string;
+  icon: ReactNode;
+  onClick: () => void;
+}) => (
+  <motion.button
+    type="button"
+    aria-label={label}
+    title={label}
+    whileHover={{
+      scale: 1.2,
+      y: -8,
+    }}
+    whileTap={{ scale: 0.95 }}
+    onClick={onClick}
+    transition={{
+      type: "spring",
+      stiffness: 400,
+      damping: 20,
+    }}
+    className="
+      relative
+      flex h-14 w-14
+      items-center justify-center
+
+      rounded-2xl
+
+      border border-white/20
+
+      bg-white/[0.15]
+
+      shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]
+      backdrop-blur-xl
+
+      transition-colors
+      hover:bg-white/[0.28]
+    "
+  >
+    <span className="drop-shadow-sm">{icon}</span>
+  </motion.button>
+);

@@ -2,15 +2,14 @@ import { PROJECTS } from "../../constants/Projects";
 import useWindowStore from "../../stores/useWindowStore";
 
 export default function Projects() {
-  const { setIsProjectWindowOpen, setCurrentProject, setActiveWindow } =
-    useWindowStore();
+  const { openProject } = useWindowStore();
 
   return (
     <section id="Projects" className="flex h-full w-full overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-36 lg:w-52 shrink-0 border-r border-border p-4">
+      <aside className="w-52 shrink-0 border-r border-border p-4 @max-window-md:hidden">
         <p className="mb-3 px-2 text-12-14 font-semibold text-text-muted">
-          PROJECTS
+          Projects
         </p>
 
         <nav className="flex flex-col gap-1">
@@ -19,21 +18,18 @@ export default function Projects() {
             return (
               <button
                 key={project.id}
+                type="button"
                 className="
                   flex items-center gap-2
                   rounded-md
                   px-3 py-2
-                  text-left text-sm
-                hover:bg-black/5
+                  text-left text-sm cursor-pointer
+                  hover:bg-black/5
                   transition-all duration-100
                 "
-                onDoubleClick={() => {
-                  setActiveWindow("projectWindow");
-                  setCurrentProject(project.title);
-                  setIsProjectWindowOpen(true);
-                }}
+                onClick={() => openProject(project.title)}
               >
-                <Icon />
+                <Icon className="size-4 shrink-0" />
                 <div className={`text-12-14 text-text-primary`}>
                   {project.title}
                 </div>
@@ -44,48 +40,38 @@ export default function Projects() {
       </aside>
 
       {/* Content */}
-      <main className="flex-1 p-8 overflow-auto scrollbar-custom">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:gap-12">
+      <main className="flex-1 p-6 @window-md:p-8 overflow-auto scrollbar-custom">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-6">
           {PROJECTS.map((project) => (
-            <ProjectItem
+            <button
               key={project.id}
-              title={project.title}
-              icon={project.icon}
-            />
+              type="button"
+              onClick={() => openProject(project.title)}
+              className="
+                group flex flex-col gap-3 rounded-xl p-2 text-left cursor-pointer
+                hover:bg-black/5 transition-colors duration-100
+                focus-visible:outline-2 focus-visible:outline-text-primary
+              "
+            >
+              <img
+                src={project.image}
+                alt=""
+                loading="lazy"
+                className="aspect-3/2 w-full rounded-lg object-cover"
+              />
+              <div className="flex flex-col gap-1 px-1">
+                <p className="text-14-16 font-semibold text-text-primary">
+                  {project.title}
+                </p>
+                <p className="text-12-14 text-text-secondary">{project.desc}</p>
+                <p className="text-12-14 text-text-muted">
+                  {project.parts.join(", ")}
+                </p>
+              </div>
+            </button>
           ))}
         </div>
       </main>
     </section>
-  );
-}
-
-function ProjectItem({
-  title,
-  icon: Icon,
-}: {
-  title: string;
-  icon: React.FunctionComponent<
-    React.SVGProps<SVGSVGElement> & {
-      title?: string;
-    }
-  >;
-}) {
-  const { setIsProjectWindowOpen: setIsModalOpen, setCurrentProject } =
-    useWindowStore();
-
-  const { setActiveWindow } = useWindowStore();
-
-  return (
-    <button
-      className="flex flex-col items-center gap-2 rounded-lg p-4 hover:bg-black/5 transition-all duration-100"
-      onDoubleClick={() => {
-        setActiveWindow("projectWindow");
-        setCurrentProject(title);
-        setIsModalOpen(true);
-      }}
-    >
-      <Icon className={`size-10 lg:size-15`} />
-      <span className="text-sm">{title}</span>
-    </button>
   );
 }

@@ -8,7 +8,7 @@ export default function Background() {
     >
       <div
         id="BackgroundBg"
-        className="h-full w-full inset-0 bg-[url('/background.png')] bg-cover opacity-90"
+        className="h-full w-full inset-0 bg-[url('/background.webp')] bg-cover opacity-90"
       />
 
       {/* 하단 어두운 그라데이션 + 블러 */}

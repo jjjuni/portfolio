@@ -1,3 +1,11 @@
+import { createElement, type FC, type SVGProps } from "react";
+
+// these icons embed multi-MB bitmaps, so they ship as small webp files instead of inlined SVG
+const rasterIcon =
+  (src: string): FC<SVGProps<SVGSVGElement>> =>
+  ({ className, width = 100, height = 100, "aria-label": label }) =>
+    createElement("img", { src, alt: label ?? "", className, width, height });
+
 export { default as GithubHoverIcon } from "./github_hover_icon.svg?react";
 export { default as GithubIcon } from "./github_icon.svg?react";
 
@@ -6,9 +14,7 @@ export { default as OpensourceIcon } from "./opensource_icon.svg?react";
 export { default as SKUnivIcon } from "./skuniv_icon.svg?react";
 export { default as UMCIcon } from "./umc_icon.svg?react";
 
-export { default as DayIcon } from "./day_icon.svg?react";
 export { default as EmailIcon } from "./email_icon.svg?react";
-export { default as PhoneIcon } from "./phone_icon.svg?react";
 export { default as PinIcon } from "./pin_icon.svg?react";
 
 export { default as AwsIcon } from "./aws_icon.svg?react";
@@ -41,12 +47,16 @@ export { default as YoutubeIcon } from "./youtube_icon.svg?react";
 
 export { default as ColbrushIcon } from "./colbrush_icon.svg?react";
 export { default as EmotreeIcon } from "./emotree_icon.svg?react";
-export { default as OnierIcon } from "./onier_icon.svg?react";
 export { default as PharmquestIcon } from "./pharmquest_icon.svg?react";
-export { default as PortfolioIcon } from "./portfolio_icon.svg?react";
 export { default as SodosiroIcon } from "./sodosiro_icon.svg?react";
 export { default as TravloomIcon } from "./travloom_icon.svg?react";
 
 export { default as EmailDockIcon } from "./email_dock_icon.svg?react";
-export { default as FolderDockIcon } from "./folder_dock_icon.svg?react";
 export { default as VelogIcon } from "./velog_icon.svg?react";
+export { default as SkillsIcon } from "./skills_icon.svg?react";
+export const FolderDockIcon = rasterIcon("/icons/folder_dock_icon.webp");
+export const OnierIcon = rasterIcon("/icons/onier_icon.webp");
+export const PortfolioIcon = rasterIcon("/icons/portfolio_icon.webp");
+export { default as TanstackIcon } from "./tanstack_icon.svg?react";
+export const ZustandIcon = rasterIcon("/icons/zustand_icon.webp");
+export { default as FramerMotionIcon } from "./framer_motion_icon.svg?react";

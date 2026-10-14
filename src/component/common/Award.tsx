@@ -20,11 +20,11 @@ const Award = ({
       <Icon className={`${iconClassName}`} />
       <div>
         <p
-          className={`max-lg:text-[12px] text-[14px] truncate text-text-primary`}
+          className={`@max-window-lg:text-[12px] text-[14px] truncate text-text-primary`}
         >
           {title}
         </p>
-        <p className={`max-lg:text-[12px] text-[14px] text-text-muted`}>
+        <p className={`@max-window-lg:text-[12px] text-[14px] text-text-muted`}>
           {result}
         </p>
       </div>

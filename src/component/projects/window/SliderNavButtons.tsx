@@ -33,7 +33,7 @@ const SliderNavButtons = ({ onPrev, onNext, variant = "slider" }: Props) => {
           onClick={handlePrev}
         >
           <svg
-            className={`${isLightbox ? "max-md:size-8 size-12" : "max-md:size-6 size-8"} drop-shadow-lg`}
+            className={`${isLightbox ? "@max-window-md:size-8 size-12" : "@max-window-md:size-6 size-8"} drop-shadow-lg`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -53,7 +53,7 @@ const SliderNavButtons = ({ onPrev, onNext, variant = "slider" }: Props) => {
           onClick={handleNext}
         >
           <svg
-            className={`${isLightbox ? "max-md:size-8 size-12" : "max-md:size-6 size-8"} drop-shadow-lg`}
+            className={`${isLightbox ? "@max-window-md:size-8 size-12" : "@max-window-md:size-6 size-8"} drop-shadow-lg`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

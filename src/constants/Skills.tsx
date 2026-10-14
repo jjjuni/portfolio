@@ -1,49 +1,76 @@
-import { AwsIcon, ChromaIcon, DockerIcon, FastapiIcon, FigmaIcon, FirebaseIcon, GitactionIcon, GsapIcon, JavaIcon, JsIcon, MongodbIcon, MysqlIcon, NextjsIcon, NginxIcon, OpenAIIcon, PythonIcon, ReactIcon, SpringIcon, TailwindIcon, TsIcon, VercelIcon } from "../assets/svgs";
+import { AwsIcon, ChromaIcon, DockerIcon, FastapiIcon, FigmaIcon, FirebaseIcon, FramerMotionIcon, GitactionIcon, GsapIcon, JavaIcon, JsIcon, MongodbIcon, MysqlIcon, NextjsIcon, NginxIcon, OpenAIIcon, PythonIcon, ReactIcon, SpringIcon, TailwindIcon, TanstackIcon, TsIcon, VercelIcon, ZustandIcon } from "../assets/svgs";
 
 export const FRONTEND_SKILLS = [
   {
     Logo: JsIcon,
     title: "JavaScript",
     descList: [
-      "비동기 처리(Promise, async/await) 기반 데이터 흐름 설계",
-      "이벤트 기반 인터랙션 및 동적 UI 구현",
-      "ES6+ 문법을 활용한 모듈화 구조 설계"
+      "Promise·async/await 기반 비동기 데이터 흐름 처리",
+      "Content Script로 DOM을 탐색해 본문·링크 데이터 추출",
+      "MediaStream 등 브라우저 API 직접 제어 및 리소스 정리"
     ]
   },
   {
     Logo: TsIcon,
     title: "TypeScript",
     descList: [
-      "정적 타입 기반 안정적인 코드 설계",
-      "제네릭 및 유틸리티 타입 활용 재사용 컴포넌트 구현",
-      "API 응답 타입 정의 및 타입 안전성 관리"
+      "Discriminated Union으로 앱↔WebView 메시지 타입 설계",
+      "API 응답 타입 정의로 서버 데이터 타입 안전성 확보",
+      "제네릭·유틸리티 타입으로 재사용 가능한 컴포넌트·훅 작성"
     ]
   },
   {
     Logo: ReactIcon,
-    title: "React",
+    title: "React / React Native",
     descList: [
-      "Hooks 기반 상태 관리 및 로직 분리 구조 설계",
-      "컴포넌트 단위 UI 아키텍처 설계",
-      "렌더링 흐름 기반 SPA 성능 최적화"
+      "커스텀 훅으로 반복 로직 추상화 및 컴포넌트 단위 UI 설계",
+      "컴포넌트 분리로 불필요한 리렌더링 감소",
+      "React Native·Expo 앱 개발 및 EAS Build로 원스토어 배포"
     ]
   },
   {
     Logo: NextjsIcon,
     title: "Next.js",
     descList: [
-      "SSR / CSR 전략 기반 렌더링 구조 설계",
-      "파일 기반 라우팅 및 동적 라우트 구성",
-      "API Route를 활용한 서버 기능 구현"
+      "App Router 기반 라우팅·레이아웃 구성",
+      "서버·클라이언트 컴포넌트 구분으로 렌더링 구조 설계",
+      "Google Maps API 래핑 및 지도-스케줄러 연동"
+    ]
+  },
+  {
+    Logo: TanstackIcon,
+    title: "TanStack Query",
+    descList: [
+      "서버 상태 캐싱으로 불필요한 API 호출 감소",
+      "mutation 후 관련 쿼리 무효화로 목록 데이터 동기화",
+      "푸시 알림 수신 시 알림 목록 쿼리 갱신 처리"
+    ]
+  },
+  {
+    Logo: ZustandIcon,
+    title: "Zustand",
+    descList: [
+      "스토어 단위 전역 상태 관리로 컴포넌트 간 데이터 동기화",
+      "Chrome Storage를 persist 커스텀 스토리지로 연결해 상태 유지",
+      "지도·스케줄러가 공유하는 상태 구조 설계"
     ]
   },
   {
     Logo: TailwindIcon,
     title: "Tailwind CSS",
     descList: [
-      "유틸리티 기반 반응형 UI 설계",
-      "디자인 시스템 구축 및 일관된 스타일 관리",
-      "커스텀 테마 구현"
+      "유틸리티 기반 반응형 UI 구현",
+      "@theme 디자인 토큰으로 색상·폰트 일관 관리",
+      "컨테이너 쿼리로 요소 크기 기반 레이아웃 구현"
+    ]
+  },
+  {
+    Logo: FramerMotionIcon,
+    title: "Framer Motion",
+    descList: [
+      "AnimatePresence 기반 등장·퇴장 전환 애니메이션 구현",
+      "드래그·제스처 기반 인터랙션 구현",
+      "감정 흐름 애니메이션 인터페이스 구현"
     ]
   },
   {
@@ -51,17 +78,17 @@ export const FRONTEND_SKILLS = [
     title: "GSAP",
     descList: [
       "ScrollTrigger 기반 스크롤 인터랙션 구현",
-      "타임라인 제어를 통한 정교한 모션 설계",
-      "UI/UX 흐름을 고려한 인터렉션 모션 구현"
+      "타임라인 제어를 통한 순차 모션 설계",
+      "사용자 흐름에 맞춘 인터랙션 모션 구현"
     ]
   },
   {
     Logo: VercelIcon,
     title: "Vercel",
     descList: [
-      "Next.js 프로젝트 배포 및 환경 변수 관리",
-      "Preview 배포를 통한 협업 환경 구성",
-      "Edge Network 기반 서비스 배포"
+      "React·Next.js 프로젝트 배포 및 환경 변수 관리",
+      "Preview 배포로 PR 단위 화면 확인 및 협업",
+      "Serverless Functions로 mock API 구성해 백엔드와 병행 개발"
     ]
   },
   {
@@ -69,8 +96,8 @@ export const FRONTEND_SKILLS = [
     title: "Figma",
     descList: [
       "Auto Layout 기반 UI 설계",
-      "컴포넌트 기반 디자인 시스템 관리",
-      "개발 구현을 고려한 UI 설계"
+      "컴포넌트·Variant 기반 디자인 시스템 관리",
+      "직접 디자인한 화면을 구현까지 연결"
     ]
   },
 ]
@@ -88,7 +115,7 @@ export const BACKEND_SKILLS = [
   },
   {
     Logo: SpringIcon,
-    title: "Spring",
+    title: "Spring Boot",
     descList: [
       "RESTful API 설계 및 구현",
       "JWT 기반 인증/인가 처리",
@@ -154,8 +181,8 @@ export const BACKEND_SKILLS = [
     title: "OpenAI API",
     descList: [
       "LLM API 연동 및 응답 파이프라인 구축",
-      "프롬프트 엔지니어링을 통한 결과 최적화",
-      "벡터 DB를 활용한 RAG 구조 구현"
+      "입력 조건과 응답 구조를 프롬프트에 정의해 일관된 결과 유도",
+      "이전 시도를 메모리로 함께 전달해 개인화 피드백 생성"
     ]
   }
 ]
@@ -173,7 +200,7 @@ export const INFRA_SKILLS = [
   },
   {
     Logo: GitactionIcon,
-    title: "GitAction",
+    title: "GitHub Actions",
     descList: [
       "CI/CD 파이프라인 구축",
       "빌드 및 테스트 자동화",

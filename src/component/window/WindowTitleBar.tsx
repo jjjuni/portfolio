@@ -1,36 +1,38 @@
-import type { DragControls } from "framer-motion";
-import { motion } from "framer-motion";
-import type { Dispatch, SetStateAction } from "react";
+import type { PointerEvent } from "react";
 
 export default function WindowTitleBar({
   title,
-  dragControls,
-  setIsOpen,
+  onMoveStart,
+  onClose,
+  onMinimize,
+  onMaximize,
 }: {
   title: string | null;
-  dragControls: DragControls;
-  setIsOpen: Dispatch<SetStateAction<boolean>> | ((value: boolean) => void);
+  onMoveStart: (e: PointerEvent<HTMLDivElement>) => void;
+  onClose: () => void;
+  onMinimize: () => void;
+  onMaximize: () => void;
 }) {
-  const TrafficLights = [
+  const lights = [
     {
-      color: "red",
-      className: "bg-[#FF5C60] hover:bg-[#FF3235] transition-all",
-      onClick: () => setIsOpen(false),
+      label: "닫기",
+      color: "bg-[#FF5C60]",
+      onClick: onClose,
     },
     {
-      color: "yellow",
-      className: "bg-[#FAC800]",
-      onclick: () => {},
+      label: "최소화",
+      color: "bg-[#FAC800]",
+      onClick: onMinimize,
     },
     {
-      color: "green",
-      className: "bg-[#35C759]",
-      onclick: () => {},
+      label: "확대/축소",
+      color: "bg-[#35C759]",
+      onClick: onMaximize,
     },
   ];
 
   return (
-    <motion.div
+    <div
       className="
               flex h-9
               items-center gap-2
@@ -40,22 +42,24 @@ export default function WindowTitleBar({
               top-0
               cursor-grabbing
             "
-      onPointerDown={(e) => dragControls.start(e)}
+      style={{ touchAction: "none" }}
+      onPointerDown={onMoveStart}
+      onDoubleClick={onMaximize}
     >
-      <div className="flex items-center">
-        {TrafficLights.map((trafficLight) => (
-          <div
-            key={trafficLight.color}
-            className="p-1"
-            onClick={trafficLight.onClick}
-          >
-            <button
-              className={`${trafficLight.className} h-3 w-3 rounded-full`}
-            />
-          </div>
+      <div className="flex items-center gap-2 px-1">
+        {lights.map(({ label, color, onClick }) => (
+          <button
+            key={label}
+            type="button"
+            aria-label={label}
+            onPointerDown={(e) => e.stopPropagation()}
+            onDoubleClick={(e) => e.stopPropagation()}
+            onClick={onClick}
+            className={`${color} h-3 w-3 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-text-primary`}
+          />
         ))}
       </div>
       <div className="text-sm text-gray-900">{title}</div>
-    </motion.div>
+    </div>
   );
 }

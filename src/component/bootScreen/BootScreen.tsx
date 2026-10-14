@@ -6,21 +6,33 @@ interface BootScreenProps {
 }
 
 export default function BootScreen({ children }: BootScreenProps) {
-  const [isBooting, setIsBooting] = useState(true);
+  const [isBooting, setIsBooting] = useState(() => {
+    try {
+      return !sessionStorage.getItem("booted");
+    } catch {
+      return true;
+    }
+  });
 
   useEffect(() => {
+    if (!isBooting) return;
+    try {
+      sessionStorage.setItem("booted", "1");
+    } catch {
+      // storage blocked: boot screen just shows again next visit
+    }
     const timer = setTimeout(() => {
       setIsBooting(false);
     }, 2400);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isBooting]);
 
   return (
     <div className="relative h-dvh w-full overflow-hidden">
       {/* Desktop */}
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={{ opacity: isBooting ? 0 : 1 }}
         animate={{ opacity: isBooting ? 0 : 1 }}
         transition={{
           duration: 0.8,
@@ -37,6 +49,7 @@ export default function BootScreen({ children }: BootScreenProps) {
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            onClick={() => setIsBooting(false)}
             transition={{
               duration: 0.7,
               ease: "easeInOut",
@@ -57,7 +70,7 @@ export default function BootScreen({ children }: BootScreenProps) {
               className="
                 absolute
                 inset-0
-                bg-[url('/background.png')]
+                bg-[url('/background.webp')]
                 bg-cover
                 opacity-20
               "
@@ -82,10 +95,10 @@ export default function BootScreen({ children }: BootScreenProps) {
               <div
                 className={`rounded-full size-24 bg-white/80 flex justify-center items-center`}
               >
-                <img src={"/mimo.png"} className={`size-20`} />
+                <img src={"/mimo.png"} alt="" className={`size-20`} />
               </div>
 
-              <div className={`text-18-20 font-abel`}>Junhee`s Portfolio</div>
+              <div className={`text-18-20 font-abel`}>Junhee's Portfolio</div>
             </motion.div>
 
             {/* Progress Bar */}

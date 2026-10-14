@@ -1,5 +1,5 @@
 import {
-  ACHIVEMENTS,
+  ACHIEVEMENTS,
   EXPERIENCES,
   PROFILE,
   PROFILE_DETAIL,
@@ -9,37 +9,44 @@ export default function About() {
   return (
     <section
       id="About"
-      className={`flex flex-col w-full h-full p-10 pb-20 gap-5 overflow-auto scrollbar-custom`}
+      className={`flex flex-col w-full h-full p-6 @window-md:p-10 pb-20 gap-5 overflow-auto scrollbar-custom`}
     >
-      <div className={`relative rounded-xl`}>
-        <img
-          src={"/background.png"}
-          className={`w-full aspect-2/1 max-h-60 rounded-xl opacity-80`}
-        />
-        <div
-          className={`absolute backdrop-blur-[4px] w-full aspect-2/1 max-h-60 top-0 rounded-xl`}
-        />
-      </div>
       <div className={`flex flex-col gap-15`}>
         {/* profile */}
-        <div className={`flex flex-col gap-3`}>
-          <div className={`text-32-40 text-text-primary font-bold`}>
-            {PROFILE.name}
+        <div className={`flex flex-col gap-6`}>
+          <div
+            className={`flex flex-col gap-6 @window-sm:flex-row @window-sm:items-center @window-sm:gap-8`}
+          >
+            <img
+              src={"/profile.webp"}
+              alt={`${PROFILE.name} 프로필 사진`}
+              className={`size-28 @window-sm:size-36 shrink-0 rounded-2xl object-cover object-top`}
+            />
+            <div className={`flex flex-col gap-3`}>
+              <div className={`flex flex-col`}>
+                <h2 className={`text-32-40 text-text-primary font-bold`}>
+                  {PROFILE.name}
+                </h2>
+                <p className={`text-text-muted text-14-16`}>{PROFILE.role}</p>
+              </div>
+              <p className={`text-text-secondary text-18-20 font-medium`}>
+                "{PROFILE.overview}"
+              </p>
+            </div>
           </div>
-          <div className={`flex flex-col gap-5`}>
-            <div className={`text-text-secondary text-18-20 font-medium`}>
-              "{PROFILE.overview}"
-            </div>
-            <div className={`text-text-secondary text-12-14 font-light`}>
-              {PROFILE.description}
-            </div>
+          <div
+            className={`flex flex-col gap-2 max-w-[65ch] text-text-secondary text-14-16 leading-relaxed`}
+          >
+            {PROFILE.description.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
         </div>
 
         {/* profile detail */}
         <div className={`flex flex-col gap-10`}>
           {/* info */}
-          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-y-11`}>
+          <div className={`grid grid-cols-1 @window-sm:grid-cols-2 gap-y-11`}>
             {PROFILE_DETAIL.map((item) => {
               const Icon = item.icon;
 
@@ -57,11 +64,11 @@ export default function About() {
           <div className={`w-full h-px bg-border`} />
 
           {/* experience */}
-          <div className={`flex flex-col gap-10 sm:flex-row sm:gap-0`}>
+          <div className={`flex flex-col gap-10 @window-sm:flex-row @window-sm:gap-0`}>
             {EXPERIENCES.map((item, index) => (
               <div
                 key={item.section}
-                className={`flex-1 flex flex-col gap-10 sm:flex-row sm:gap-0`}
+                className={`flex-1 flex flex-col gap-10 @window-sm:flex-row @window-sm:gap-0`}
               >
                 <ExperienceItem
                   section={item.section}
@@ -70,7 +77,7 @@ export default function About() {
                   date={item.date}
                 />
                 {EXPERIENCES.length - 1 > index && (
-                  <div className={`w-full h-px bg-border block sm:hidden`} />
+                  <div className={`w-full h-px bg-border block @window-sm:hidden`} />
                 )}
               </div>
             ))}
@@ -79,18 +86,18 @@ export default function About() {
           <div className={`w-full h-px bg-border`} />
 
           {/* Achivement */}
-          <div className={`flex flex-col gap-10 sm:flex-row sm:gap-0`}>
-            {ACHIVEMENTS.map((item, index) => (
+          <div className={`flex flex-col gap-10 @window-sm:flex-row @window-sm:gap-0`}>
+            {ACHIEVEMENTS.map((item, index) => (
               <div
                 key={item.section}
-                className={`flex-1 flex flex-col gap-10 sm:flex-row sm:gap-0`}
+                className={`flex-1 flex flex-col gap-10 @window-sm:flex-row @window-sm:gap-0`}
               >
                 <AchivementItem
                   section={item.section}
                   contents={item.contents}
                 />
-                {ACHIVEMENTS.length - 1 > index && (
-                  <div className={`w-full h-px bg-border block sm:hidden`} />
+                {ACHIEVEMENTS.length - 1 > index && (
+                  <div className={`w-full h-px bg-border block @window-sm:hidden`} />
                 )}
               </div>
             ))}
@@ -176,7 +183,7 @@ const AchivementItem = ({
         {contents.map((content) => (
           <div
             key={content.title}
-            className={`flex flex-col gap-2 lg:flex-row justify-between`}
+            className={`flex flex-col gap-2 @window-lg:flex-row justify-between`}
           >
             <div className={`flex flex-col`}>
               <div className={`text-14-16 text-text-primary font-semibold`}>

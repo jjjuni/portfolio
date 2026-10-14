@@ -4,7 +4,6 @@ type ProjectType = {
   desc?: string;
   image?: string;
   parts?: string[];
-  skills?: React.FunctionComponent<React.SVGProps<SVGSVGElement>>[];
   [key: string]: unknown;
 };
 
@@ -19,61 +18,48 @@ type AwardItem = {
   result: string;
 };
 
-type FeatureDetailSection =
-  {
-    type: "descs";
-    label: string;
-    descs: ReactNode[];
-  }
-  | {
-    type: "img";
-    label: string;
-    img: string;
-  };
-
-type Feature = {
-  desc: ReactNode;
-  details: FeatureDetailSection[];
-};
-
-type ContributionItem = {
-  label: string;
-  desc: string[];
+type DevelopmentItem = {
+  key: string;
+  summary: string;
+  title: string;
+  desc: string;
+  img?: string;
 };
 
 type TroubleSolution = {
   trouble: string;
+  cause?: string;
   solution: string;
+  outcome?: { title: string; desc: string };
 };
 
 type TroubleShootingItem = {
-  label: string;
+  label?: string;
   desc: TroubleSolution[];
 };
 
 type Link = {
-  icon: ReactNode,
+  icon: ReactNode;
   link: string;
-}
+};
 
 type ProjectDetail = {
   title: string;
   background: string;
   logo: ReactNode;
   desc: string;
-  skills: ReactNode[];
+  // tech names; see STACK_ICONS
+  skills: string[];
   links: Link[];
   period: string;
   team: string;
   parts: string[];
 
-  overview: ReactNode[];
+  intro: ReactNode;
 
   award?: AwardItem[];
 
-  feature: Feature;
-
-  contribution: ContributionItem[];
+  development: DevelopmentItem[];
 
   troubleShooting: TroubleShootingItem[];
 
