@@ -7,6 +7,7 @@ import {
   PHARMQUEST_DETAIL,
   PORTFOLIO_DETAIL,
   SODOSIRO_DETAIL,
+  BFMARKET_DETAIL,
   TRAVLOOM_DETAIL,
 } from "../../../constants/Projects";
 import { LIGHTEN_ON_DARK, STACK_ICONS } from "../../../constants/Stack";
@@ -72,6 +73,10 @@ const ProjectWindow = () => {
 
       case "소도시로":
         setProjectDetail(SODOSIRO_DETAIL);
+        break;
+
+      case "절친마켓":
+        setProjectDetail(BFMARKET_DETAIL);
         break;
 
       default:
@@ -373,7 +378,9 @@ const ProjectWindow = () => {
 
                 <Divider />
 
-                <ProjectSection label="Development">
+                <ProjectSection
+                  label={projectDetail.developmentLabel || "Development"}
+                >
                   <div className="grid grid-cols-1 gap-6 @window-lg:grid-cols-3 @window-lg:gap-3">
                     {projectDetail.development.map((item, i) => (
                       <DevelopmentCard key={item.key} index={i} item={item} />
@@ -478,6 +485,13 @@ const DevelopmentCard = ({
 }) => {
   const [zoomed, setZoomed] = useState(false);
 
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoomed(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoomed]);
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 px-1">
@@ -516,8 +530,10 @@ const DevelopmentCard = ({
 
       <AnimatePresence>
         {zoomed && item.img && (
-          // same overlay pattern as the screenshot lightbox
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${item.title} 구조도`}
             className="fixed inset-0 top-9 z-50 flex items-center justify-center bg-black/70 p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

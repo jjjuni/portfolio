@@ -1,4 +1,5 @@
 import {
+  BfMarketIcon,
   ColbrushIcon,
   EmotreeIcon,
   GithubIcon,
@@ -20,6 +21,14 @@ import ProjectLogo from "../component/common/ProjectLogo";
 export const PROJECTS = [
   {
     id: 1,
+    title: "절친마켓",
+    desc: "1인가구를 위한 공동구매 플랫폼",
+    icon: BfMarketIcon,
+    image: "/projects/bfmarket/BfMarket.webp",
+    parts: ["FE", "UI/UX"],
+  },
+  {
+    id: 2,
     title: "소도시로",
     desc: "강원도 소도시 기반 AI 일정 추천 서비스",
     icon: SodosiroIcon,
@@ -27,7 +36,7 @@ export const PROJECTS = [
     parts: ["FE"],
   },
   {
-    id: 2,
+    id: 3,
     title: "Colbrush",
     desc: "색각이상자를 위한 UI 테마 자동화 라이브러리",
     icon: ColbrushIcon,
@@ -35,7 +44,7 @@ export const PROJECTS = [
     parts: ["Library Developer"],
   },
   {
-    id: 3,
+    id: 4,
     title: "EMOTree",
     desc: "알렉시티미아를 위한 감정 훈련 플랫폼",
     icon: EmotreeIcon,
@@ -43,7 +52,7 @@ export const PROJECTS = [
     parts: ["PM", "Design", "FE", "BE"],
   },
   {
-    id: 4,
+    id: 5,
     title: "ONIER",
     desc: "시각장애인 검색 효율을 높이는 AI 확장프로그램",
     icon: OnierIcon,
@@ -51,7 +60,7 @@ export const PROJECTS = [
     parts: ["PM", "FE"],
   },
   {
-    id: 5,
+    id: 6,
     title: "떠나,봄",
     desc: "나만의 AI 스마트 여행플래너",
     icon: TravloomIcon,
@@ -59,7 +68,7 @@ export const PROJECTS = [
     parts: ["PM", "Design", "FE", "BE"],
   },
   {
-    id: 6,
+    id: 7,
     title: "어디약",
     desc: "해외 상비약 정보 및 약국 위치 제공 서비스",
     icon: PharmquestIcon,
@@ -67,7 +76,7 @@ export const PROJECTS = [
     parts: ["FE"],
   },
   {
-    id: 7,
+    id: 8,
     title: "Portfolio",
     desc: "포트폴리오 사이트",
     icon: PortfolioIcon,
@@ -650,6 +659,102 @@ export const PORTFOLIO_DETAIL: ProjectDetail = {
             "윈도우에 Drag 이벤트를 적용한 상태에서 내부 콘텐츠를 스크롤하거나 버튼을 클릭할 때 드래그 이벤트가 함께 발생하여, 콘텐츠 조작과 윈도우 이동이 충돌하는 문제가 발생하였습니다.",
           solution:
             "Framer Motion의 useDragControls를 적용하여 Drag Listener를 비활성화하고, Title Bar의 Pointer 이벤트를 통해서만 드래그가 시작되도록 이벤트 영역을 명확하게 분리했습니다.",
+        },
+      ],
+    },
+  ],
+};
+
+export const BFMARKET_DETAIL: ProjectDetail = {
+  title: "절친마켓",
+  background: "/projects/bfmarket/BfMarket.webp",
+  logo: (
+    <ProjectLogo
+      title={"절친마켓"}
+      className={`font-extrabold text-[#f1f3f4]`}
+    />
+  ),
+  desc: "1인가구를 위한 공동구매 플랫폼",
+  skills: ["React"],
+  links: [
+    {
+      icon: BfMarketIcon,
+      link: "https://bf-market.com/",
+    },
+  ],
+  period: "2026.10 ~ 진행 중",
+  team: "3인 · 기존 2인 운영 중 합류",
+  parts: ["FE", "UI/UX"],
+  intro: (
+    <p>
+      1인 가구가 건강한 먹거리를 합리적인 가격에 소비할 수 있도록 판매자의 이번
+      주 상품과 수령 장소를 공동 구매로 연결하는 서비스입니다. 실사용자가 이용
+      중인 서비스에 합류하여,{" "}
+      <BoldSpan>색 토큰 · 간격 · 버튼 · 커서 등을 재설계</BoldSpan>했고,{" "}
+      <BoldSpan>Lighthouse 접근성 검사 항목 및 첫 로딩 성능</BoldSpan>을
+      개선했습니다.
+    </p>
+  ),
+  // joined a live service, so this work is improvements rather than new builds
+  developmentLabel: "Improvement",
+  development: [
+    {
+      key: "COLOR TOKEN",
+      summary: "브랜드 컬러를 지킨 고대비 컬러 토큰",
+      title: "Surface vs Ink",
+      desc: "primary는 면에만, 텍스트에는 primary-ink",
+      img: "/projects/bfmarket/dev1.webp",
+    },
+    {
+      key: "A11Y AUDIT",
+      summary: "Lighthouse 접근성 실패 항목 해결",
+      title: "Accessibility Audit",
+      desc: "스크린리더 · 확대 · 터치 영역 등 실패 항목 화면 단위로 수정",
+      img: "/projects/bfmarket/dev2.webp",
+    },
+    {
+      key: "CODE SPLITTING",
+      summary: "화면 단위 코드 분할로 줄인 초기 로딩 용량",
+      title: "Route-level Lazy-Loading",
+      desc: "홈을 제외한 모든 화면을 React.lazy로 분리",
+      img: "/projects/bfmarket/dev3.webp",
+    },
+  ],
+  troubleShooting: [
+    {
+      desc: [
+        {
+          trouble:
+            "로고 · 달성률 · 링크 등 브랜드 라임 텍스트가 배경 위에서 거의 읽히지 않음",
+          cause: "텍스트와 배경 명암비가 1.31 : 1",
+          solution:
+            "기존 primary 색상은 면에만 남기고, 텍스트용 primary-ink 토큰(5.5 : 1)을 새로 만들어 117곳 · 43개 파일을 일괄 교체했습니다.",
+          outcome: {
+            title: "색 대비 실패 12건 → 0건",
+            desc: "브랜드 라임 색상은 유지한 채 6개 화면 모바일/데스크톱 전 측정에서 AA를 충족합니다.",
+          },
+        },
+        {
+          trouble: "모바일 첫 화면이 느림 (성능 65 ~ 70점)",
+          cause:
+            "40여 개 화면을 JS 한 파일(2,124KB)로 받아 홈에서도 어드민 · 편집기 코드를 내려받음",
+          solution:
+            "홈을 제외한 모든 화면을 React.lazy로 분할하고, 장당 1.3 ~ 3.9MB인 PNG를 WebP(10 ~ 46KB)로 교체했습니다.",
+          outcome: {
+            title: "초기 JS 2,124KB → 560KB",
+            desc: "모바일 성능 65 ~ 70점 → 89 ~ 94점, LCP 5.0 ~ 6.8초 → 2.6 ~ 3.5초",
+          },
+        },
+        {
+          trouble:
+            "결제 화면에서 “돌아가기” 후 상세 화면에서 다시 “돌아가기” 선택 시 결제 화면으로 되돌아감",
+          cause: "상세 화면을 새로 열어 기록이 중첩됨",
+          solution:
+            "상세 화면에서 돌아온 경우 기록을 한 칸 되돌리고, 결제로 바로 들어온 경우에만 상세 화면으로 교체 이동하도록 진입 경로를 나눴습니다.",
+          outcome: {
+            title: "돌아가기 두 번 → 초기 화면",
+            desc: "돌아가기 두 번으로 결제 화면에 회귀하지 않고 초기 화면으로 돌아갑니다.",
+          },
         },
       ],
     },

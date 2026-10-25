@@ -57,6 +57,8 @@ export { default as SkillsIcon } from "./skills_icon.svg?react";
 export const FolderDockIcon = rasterIcon("/icons/folder_dock_icon.webp");
 export const OnierIcon = rasterIcon("/icons/onier_icon.webp");
 export const PortfolioIcon = rasterIcon("/icons/portfolio_icon.webp");
+// favicon of bf-market.com
+export { default as BfMarketIcon } from "./bfmarket_icon.svg?react";
 export { default as TanstackIcon } from "./tanstack_icon.svg?react";
 export const ZustandIcon = rasterIcon("/icons/zustand_icon.webp");
 export { default as FramerMotionIcon } from "./framer_motion_icon.svg?react";

@@ -60,6 +60,7 @@ type ProjectDetail = {
   award?: AwardItem[];
 
   development: DevelopmentItem[];
+  developmentLabel?: string;
 
   troubleShooting: TroubleShootingItem[];
 
