@@ -122,9 +122,9 @@ export const COLBRUSH_DETAIL: ProjectDetail = {
       색각 이상 사용자가 색상 정보를 보다 쉽게 인지할 수 있도록{" "}
       <BoldSpan>색각 이상 유형별 테마 생성과 전환, 시야 시뮬레이션</BoldSpan>을
       제공하는 웹 접근성 라이브러리입니다. 색상 변환 알고리즘을 구현하고 이를
-      실제 UI에 적용할 수 있도록 구성했습니다. 또한,{" "}
-      <BoldSpan>React 기반 컴포넌트와 훅을 제공해</BoldSpan> 개발자가 쉽게
-      도입할 수 있도록 설계했습니다.
+      실제 UI에 적용할 수 있도록 구성했습니다. 이 중{" "}
+      <BoldSpan>색상 변환 알고리즘의 설계와 구현</BoldSpan>을 맡아, 색각 이상
+      유형별 색상 변환 엔진을 만들었습니다.
     </p>
   ),
   award: [
@@ -148,17 +148,17 @@ export const COLBRUSH_DETAIL: ProjectDetail = {
       img: "/projects/colbrush/dev1.webp",
     },
     {
-      key: "THEME",
-      summary: "색각 이상 유형별 테마 생성",
-      title: "Theme Generator",
-      desc: "CSS 변수를 기반으로 색각 이상 유형별 테마를 생성하고 쉽게 전환",
+      key: "SCALE",
+      summary: "스케일 변수의 중간 단계 변환",
+      title: "Middle-step Scale Transform",
+      desc: "스케일 그룹마다 중간 단계 하나만 변환하고, 나머지 단계는 기존 스케일 생성 로직으로 다시 생성",
       img: "/projects/colbrush/dev2.webp",
     },
     {
-      key: "REACT",
-      summary: "React로 쉽게 적용하는 접근성 기능",
-      title: "React Components & Hooks",
-      desc: "컴포넌트와 훅을 통해 색각 이상 테마와 기능을 UI에 쉽게 적용",
+      key: "NEUTRAL COLOR",
+      summary: "색각 유형과 무관한 무채색의 원본 값 유지",
+      title: "Neutral Color Exclusion",
+      desc: "R = G = B인 무채색은 변환에서 제외하고, 원본 변수를 테마 기본값으로 유지",
       img: "/projects/colbrush/dev3.webp",
     },
   ],
@@ -179,17 +179,22 @@ export const COLBRUSH_DETAIL: ProjectDetail = {
         },
         {
           trouble:
-            "테마만으로는 개발 중인 UI가 색각 이상 사용자에게 어떻게 보이는지 확인하기 어려움",
-          cause: "변환 결과를 정상 시야로만 확인 가능",
+            "무채색 변수가 색상 변환 후 스케일 재생성 단계를 거치면서 원래 없던 색조가 생김",
+          cause:
+            "색상 변환은 무채색을 바꾸지 않지만, 스케일 재생성의 최소 채도 보정이 무채색에도 적용됨",
           solution:
-            "SVG 필터 기반 시뮬레이션 필터를 별도 컴포넌트로 제공해, 테마 적용과 함께 유형별 시야를 켜고 끌 수 있게 했습니다.",
+            "R=G=B인 무채색은 변환·재생성 대상에서 제외하고, 원본 값을 각 테마의 기본값으로 유지했습니다.",
           outcome: {
-            title: "이시하라 유형 이미지로 변환 결과 검증",
-            desc: "유형별 시야에서 UI 접근성을 개발 중에 직접 확인할 수 있게 되었습니다.",
+            title: "테마 전환 시 무채색 색조 왜곡 해소",
+            desc: "무채색은 변환·재생성 없이 원본 값을 테마 기본값으로 사용해, 모든 색각 유형 테마에서 원래 색을 유지합니다.",
           },
         },
       ],
     },
+  ],
+  images: [
+    "/projects/colbrush/colbrush1_default.webp",
+    "/projects/colbrush/colbrush2_tritan.webp",
   ],
 };
 
@@ -438,10 +443,10 @@ export const EMOTREE_DETAIL: ProjectDetail = {
   ],
   development: [
     {
-      key: "MULTIMODAL EMOTION",
-      summary: "얼굴과 음성을 통한 감정 분석",
-      title: "Multimodal Emotion Analysis",
-      desc: "카메라 이미지와 음성 데이터를 분석해 사용자의 감정 상태를 파악하고 피드백에 활용",
+      key: "GROWTH REPORT",
+      summary: "기록을 모아 돌려주는 월간 성장 리포트",
+      title: "Monthly Growth Report",
+      desc: "스케줄러로 한 달 치 학습 데이터를 집계해 LLM으로 개인별 리포트를 생성하고, 월별 감정 데이터를 시각화",
       img: "/projects/emotree/dev1.webp",
     },
     {
@@ -572,11 +577,22 @@ export const ONIER_DETAIL: ProjectDetail = {
     {
       desc: [
         {
+          trouble: "팝업을 닫았다 열면 진행 중이던 대화가 초기화됨",
+          cause:
+            "팝업이 닫히면 실행 환경이 사라져, 메모리에만 둔 상태도 함께 사라짐",
+          solution:
+            "세션과 진행 단계를 Zustand로 관리하고, persist 저장소를 Chrome Storage API로 연결하는 커스텀 어댑터를 만들었습니다.",
+          outcome: {
+            title: "단발성 검색 → 대화형 검색",
+            desc: "팝업을 닫았다 열어도 세션이 유지되어, 이전 대화에 이어서 질문할 수 있게 되었습니다.",
+          },
+        },
+        {
           trouble:
             "음성으로 페이지 요약 · 질문은 가능했지만, 원하는 링크로 이동 불가",
           cause: "서버에 본문(innerText)만 전달해 링크 대상(URL)을 알 수 없음",
           solution:
-            "content script에서 <a>태그의 텍스트 URL을 함께 추출해 본문과 같이 서버로 전달했습니다.",
+            "content script에서 <a>태그의 텍스트와 URL을 함께 추출해 본문과 같이 서버로 전달했습니다.",
           outcome: {
             title: "음성만으로 링크 탐색 · 이동",
             desc: "요약을 넘어 원하는 페이지까지 음성만으로 이동할 수 있게 되었습니다.",
@@ -735,25 +751,14 @@ export const BFMARKET_DETAIL: ProjectDetail = {
           },
         },
         {
-          trouble: "모바일 첫 화면이 느림 (성능 65 ~ 70점)",
+          trouble: "모바일 로딩 지연 (성능 40~71점)",
           cause:
             "40여 개 화면을 JS 한 파일(2,124KB)로 받아 홈에서도 어드민 · 편집기 코드를 내려받음",
           solution:
-            "홈을 제외한 모든 화면을 React.lazy로 분할하고, 장당 1.3 ~ 3.9MB인 PNG를 WebP(10 ~ 46KB)로 교체했습니다.",
+            "홈을 제외한 모든 화면을 React.lazy로 분할하고 장당 1.3~3.9MB인 PNG를 WebP(10~46KB)로 교체, PerformanceObserver로 찾은 레이아웃 이동은 응답 전 배너·카드 자리를 미리 잡아 없앴습니다.",
           outcome: {
             title: "초기 JS 2,124KB → 560KB",
-            desc: "모바일 성능 65 ~ 70점 → 89 ~ 94점, LCP 5.0 ~ 6.8초 → 2.6 ~ 3.5초",
-          },
-        },
-        {
-          trouble:
-            "결제 화면에서 “돌아가기” 후 상세 화면에서 다시 “돌아가기” 선택 시 결제 화면으로 되돌아감",
-          cause: "상세 화면을 새로 열어 기록이 중첩됨",
-          solution:
-            "상세 화면에서 돌아온 경우 기록을 한 칸 되돌리고, 결제로 바로 들어온 경우에만 상세 화면으로 교체 이동하도록 진입 경로를 나눴습니다.",
-          outcome: {
-            title: "돌아가기 두 번 → 초기 화면",
-            desc: "돌아가기 두 번으로 결제 화면에 회귀하지 않고 초기 화면으로 돌아갑니다.",
+            desc: "모바일 성능 40~71점 → 67~92점, LCP 4.8~6.9초 → 2.9~3.6초, 푸터·스크롤바 밀림 제거",
           },
         },
       ],
@@ -802,10 +807,10 @@ export const SODOSIRO_DETAIL: ProjectDetail = {
   ),
   development: [
     {
-      key: "WEBVIEW",
-      summary: "앱과 웹을 연결하는 구조",
+      key: "WEBVIEW BRIDGE",
+      summary: "앱과 지도를 연결하는 메시지 구조",
       title: "React Native ↔ WebView",
-      desc: "앱과 웹 사이의 데이터 통신 구조 설계",
+      desc: "장소·경로·위치·마커 이벤트를 discriminated union과 handler map으로 주고받는 양방향 통신",
       img: "/projects/sodosiro/dev1.webp",
     },
     {
@@ -816,10 +821,10 @@ export const SODOSIRO_DETAIL: ProjectDetail = {
       img: "/projects/sodosiro/dev2.webp",
     },
     {
-      key: "MESSAGE TYPE",
-      summary: "앱과 웹의 메시지를 타입으로 관리",
-      title: "Discriminated Union",
-      desc: "메시지 종류에 따른 데이터 구조를 명확하게 분리",
+      key: "PUSH NOTIFICATION",
+      summary: "알림 타입별 화면으로 이어지는 푸시 알림",
+      title: "FCM Push Notification",
+      desc: "기기별 FCM 토큰을 등록하고, 알림 타입별 화면 이동과 읽음 처리를 하나의 핸들러로 관리",
       img: "/projects/sodosiro/dev3.webp",
     },
   ],
@@ -838,7 +843,7 @@ export const SODOSIRO_DETAIL: ProjectDetail = {
           },
         },
         {
-          trouble: "장소가 많아질수록 목록이 바뀔 때 마다 렉 발생",
+          trouble: "장소가 많아질수록 목록이 바뀔 때마다 렌더링 지연 발생",
           cause:
             "변경 여부와 관계없이 전체 장소를 다시 보내 모든 마커를 새로 생성/제거",
           solution:

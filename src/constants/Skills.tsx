@@ -1,4 +1,4 @@
-import { AwsIcon, ChromaIcon, DockerIcon, FastapiIcon, FigmaIcon, FirebaseIcon, FramerMotionIcon, GitactionIcon, GsapIcon, JavaIcon, JsIcon, MongodbIcon, MysqlIcon, NextjsIcon, NginxIcon, OpenAIIcon, PythonIcon, ReactIcon, SpringIcon, TailwindIcon, TanstackIcon, TsIcon, VercelIcon, ZustandIcon } from "../assets/svgs";
+import { AwsIcon, ChromaIcon, DockerIcon, FastapiIcon, FigmaIcon, FirebaseIcon, FramerMotionIcon, GitactionIcon, GsapIcon, JavaIcon, JsIcon, MysqlIcon, NextjsIcon, NginxIcon, OpenAIIcon, PythonIcon, ReactIcon, SpringIcon, TailwindIcon, TanstackIcon, TsIcon, VercelIcon, ZustandIcon } from "../assets/svgs";
 
 export const FRONTEND_SKILLS = [
   {
@@ -147,15 +147,6 @@ export const BACKEND_SKILLS = [
       "정규화 기반 데이터베이스 설계",
       "복잡한 JOIN 및 쿼리 최적화",
       "인덱스 설계를 통한 성능 최적화"
-    ]
-  },
-  {
-    Logo: MongodbIcon,
-    title: "MongoDB",
-    descList: [
-      "NoSQL 기반 유연한 스키마 설계",
-      "Document 기반 데이터 모델링 및 CRUD 구현",
-      "MongoDB 기반 애플리케이션 데이터 관리"
     ]
   },
   {
