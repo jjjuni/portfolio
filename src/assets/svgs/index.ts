@@ -52,6 +52,7 @@ export { default as SodosiroIcon } from "./sodosiro_icon.svg?react";
 export { default as TravloomIcon } from "./travloom_icon.svg?react";
 
 export { default as EmailDockIcon } from "./email_dock_icon.svg?react";
+export { default as LinkedinIcon } from "./linkedin_icon.svg?react";
 export { default as VelogIcon } from "./velog_icon.svg?react";
 export { default as SkillsIcon } from "./skills_icon.svg?react";
 export const FolderDockIcon = rasterIcon("/icons/folder_dock_icon.webp");

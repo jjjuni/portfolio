@@ -4,6 +4,7 @@ import {
   EmailDockIcon,
   FolderDockIcon,
   GithubIcon,
+  LinkedinIcon,
   SkillsIcon,
 } from "../../assets/svgs";
 import { PROJECTS } from "../../constants/Projects";
@@ -51,6 +52,14 @@ export default function Dock() {
       icon: <EmailDockIcon width={40} height={40} />,
       onClick: () => {
         window.location.assign("mailto:0210leejun@gmail.com");
+      },
+    },
+    {
+      title: "LinkedIn",
+      // the mark fills its viewBox, so it is inset to match the other 40px icons
+      icon: <LinkedinIcon width={40} height={40} className="p-1" />,
+      onClick: () => {
+        window.open("https://www.linkedin.com/in/junheelee0210/");
       },
     },
     {
@@ -133,7 +142,7 @@ export default function Dock() {
           if (!e.currentTarget.contains(e.relatedTarget)) setPeek(false);
         }}
       >
-        <div className="relative flex items-end gap-2">
+        <div className="relative flex items-end gap-2 max-md:gap-1.5">
           {DOCK_ITEMS.map((item) => (
             <DockButton
               key={item.title}
@@ -188,7 +197,7 @@ const DockButton = ({
     }}
     className="
       relative
-      flex h-14 w-14
+      flex h-14 w-14 max-md:h-11 max-md:w-11 max-md:[&>span>*]:size-8
       items-center justify-center
 
       rounded-2xl
