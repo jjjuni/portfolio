@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, type MouseEvent } from "react";
 import { FolderDockIcon, SkillsIcon, VelogIcon } from "../../assets/svgs";
 import { PROFILE } from "../../constants/About";
 import { PROJECTS } from "../../constants/Projects";
@@ -21,6 +21,7 @@ const DESKTOP_ICONS = [
   {
     title: "Velog",
     icon: <VelogIcon className={`size-10`} />,
+    href: "https://velog.io/@jjjjuni",
   },
 ];
 
@@ -35,14 +36,6 @@ export default function Content() {
   const dragged = useRef(false);
   const desktopRef = useRef<HTMLDivElement>(null);
 
-  const open = (title: string) => {
-    if (title === "Velog") {
-      window.open("https://velog.io/@jjjjuni", "_blank");
-    } else {
-      openWindow(title as "About" | "Skills" | "Projects");
-    }
-  };
-
   return (
     <div
       ref={desktopRef}
@@ -53,29 +46,52 @@ export default function Content() {
       "
     >
       <div className={`flex flex-wrap gap-2 md:gap-6`}>
-        {DESKTOP_ICONS.map((item) => (
-          <motion.button
-            key={item.title}
-            type="button"
-            drag
-            dragMomentum={false}
-            dragConstraints={desktopRef}
-            dragElastic={0}
-            onPointerDown={() => (dragged.current = false)}
-            onDragStart={() => (dragged.current = true)}
-            onTap={() => !dragged.current && open(item.title)}
-            className={`
+        {DESKTOP_ICONS.map((item) => {
+          // external sites are real links: window.open is silently dropped by popup blockers
+          const Tag = (
+            item.href ? motion.a : motion.button
+          ) as typeof motion.button;
+          const tagProps = item.href
+            ? {
+                href: item.href,
+                target: "_blank",
+                rel: "noreferrer",
+                onClick: (e: MouseEvent) => {
+                  if (dragged.current) e.preventDefault();
+                  dragged.current = false;
+                },
+              }
+            : {
+                type: "button" as const,
+                onTap: () =>
+                  !dragged.current &&
+                  openWindow(item.title as "About" | "Skills" | "Projects"),
+              };
+          return (
+            <Tag
+              key={item.title}
+              {...tagProps}
+              drag
+              dragMomentum={false}
+              dragConstraints={desktopRef}
+              dragElastic={0}
+              onPointerDown={() => (dragged.current = false)}
+              onDragStart={() => (dragged.current = true)}
+              className={`
               flex w-18 md:w-20 cursor-pointer flex-col items-center gap-1 px-2 pb-1.5
               rounded-md transition-colors duration-100
               hover:bg-black/5 focus-visible:bg-black/10 focus-visible:outline-2 focus-visible:outline-white
             `}
-          >
-            <div className={`p-1.5 pointer-events-none`}>{item.icon}</div>
-            <div className={`text-white leading-[1.2] text-[14px] drop-shadow`}>
-              {item.title}
-            </div>
-          </motion.button>
-        ))}
+            >
+              <div className={`p-1.5 pointer-events-none`}>{item.icon}</div>
+              <div
+                className={`text-white leading-[1.2] text-[14px] drop-shadow`}
+              >
+                {item.title}
+              </div>
+            </Tag>
+          );
+        })}
       </div>
 
       <aside
@@ -131,7 +147,6 @@ export default function Content() {
           })}
         </div>
       </aside>
-
     </div>
   );
 }

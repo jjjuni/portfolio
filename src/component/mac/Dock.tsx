@@ -41,7 +41,12 @@ export default function Dock() {
     Projects: <FolderDockIcon width={40} height={40} />,
   };
 
-  const DOCK_ITEMS = [
+  const DOCK_ITEMS: {
+    title: string;
+    icon: ReactNode;
+    onClick?: () => void;
+    href?: string;
+  }[] = [
     ...(["About", "Skills", "Projects"] as const).map((name) => ({
       title: name,
       icon: APP_ICONS[name],
@@ -58,16 +63,12 @@ export default function Dock() {
       title: "LinkedIn",
       // the mark fills its viewBox, so it is inset to match the other 40px icons
       icon: <LinkedinIcon width={40} height={40} className="p-1" />,
-      onClick: () => {
-        window.open("https://www.linkedin.com/in/junheelee0210/");
-      },
+      href: "https://www.linkedin.com/in/junheelee0210/",
     },
     {
       title: "GitHub",
       icon: <GithubIcon color={"#2d2d2d"} width={40} height={40} />,
-      onClick: () => {
-        window.open("https://github.com/jjjuni");
-      },
+      href: "https://github.com/jjjuni",
     },
   ];
 
@@ -149,6 +150,7 @@ export default function Dock() {
               label={item.title}
               icon={item.icon}
               onClick={item.onClick}
+              href={item.href}
             />
           ))}
           {MINIMIZED_ITEMS.length > 0 && (
@@ -175,27 +177,36 @@ const DockButton = ({
   label,
   icon,
   onClick,
+  href,
 }: {
   label: string;
   icon: ReactNode;
-  onClick: () => void;
-}) => (
-  <motion.button
-    type="button"
-    aria-label={label}
-    title={label}
-    whileHover={{
-      scale: 1.2,
-      y: -8,
-    }}
-    whileTap={{ scale: 0.95 }}
-    onClick={onClick}
-    transition={{
-      type: "spring",
-      stiffness: 400,
-      damping: 20,
-    }}
-    className="
+  onClick?: () => void;
+  href?: string;
+}) => {
+  // external sites are real links: window.open is silently dropped by popup blockers
+  const Tag = (href ? motion.a : motion.button) as typeof motion.button;
+  const tagProps = href
+    ? { href, target: "_blank", rel: "noreferrer" }
+    : { type: "button" as const };
+
+  return (
+    <Tag
+      {...tagProps}
+      aria-label={label}
+      title={label}
+      whileHover={{
+        scale: 1.2,
+        y: -8,
+      }}
+      whileTap={{ scale: 0.95 }}
+      onClick={onClick}
+      transition={{
+        type: "spring",
+        stiffness: 400,
+        damping: 20,
+      }}
+      className="
       relative
       flex h-14 w-14 max-md:h-11 max-md:w-11 max-md:[&>span>*]:size-8
       items-center justify-center
@@ -212,7 +223,8 @@ const DockButton = ({
       transition-colors
       hover:bg-white/[0.28]
     "
-  >
-    <span className="drop-shadow-sm">{icon}</span>
-  </motion.button>
-);
+    >
+      <span className="drop-shadow-sm">{icon}</span>
+    </Tag>
+  );
+};
